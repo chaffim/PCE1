@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PCE1 - Marcus Chaffim</title>
+    <style>
+        /* --- Reset & base --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: #1e1e1e;
+            background: #ffffff;
+            padding: 16px clamp(12px, 3vw, 40px);
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 100%;
+            background: #ffffff;
+            padding: 24px clamp(12px, 3vw, 48px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- Logo no topo (100x100 quadrado) --- */
+        .logo-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .logo-container img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* --- Tipografia --- */
+        .main-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #003366;
+            text-align: center;
+            border-bottom: 3px solid #e6edf3;
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+            width: 100%;
+        }
+
+        .subhead {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+            color: #1e1e1e;
+            text-align: center;
+        }
+
+        .course-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #006633;
+            text-align: center;
+            word-break: break-word;
+            margin-bottom: 6px;
+        }
+
+        .mandatory-badge {
+            display: inline-block;
+            background: #e6edf3;
+            color: #003366;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 3px 14px;
+            border-radius: 20px;
+            margin: 4px 0 8px 0;
+        }
+
+        .prof-info {
+            margin-top: 6px;
+            text-align: center;
+        }
+
+        .prof-info .prof-link {
+            display: inline-block;
+            margin-top: 4px;
+            font-size: 0.88rem;
+            color: #3a4a5a;
+        }
+
+        section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 28px;
+            margin-bottom: 8px;
+            color: #1e1e1e;
+            text-align: left;
+            width: 100%;
+        }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+            color: #3a4a5a;
+            margin-top: -4px;
+            margin-bottom: 12px;
+            width: 100%;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 24px;
+            margin-bottom: 7px;
+            color: #003366;
+            width: 100%;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 6px;
+            color: #006633;
+            width: 100%;
+        }
+
+        p {
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+            color: #1e1e1e;
+        }
+
+        .highlight {
+            font-weight: 600;
+            color: #1e1e1e;
+        }
+
+        strong {
+            color: #003366;
+        }
+
+        /* --- Links padrão --- */
+        a {
+            color: #0066cc;
+            text-decoration: underline;
+            word-break: break-word;
+            transition: color 0.15s;
+        }
+
+        a:hover {
+            color: #003366;
+        }
+
+        .link-list {
+            list-style: none;
+            padding: 0;
+            margin: 6px 0 14px 0;
+            width: 100%;
+            text-align: left;
+        }
+
+        .link-list li {
+            margin-bottom: 6px;
+            font-size: 1.02rem;
+            color: #1e1e1e;
+        }
+
+        .link-list li a {
+            font-weight: 500;
+        }
+
+        /* --- Detalhes em grade (responsivo para qualquer largura) --- */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: minmax(180px, 250px) 1fr;
+            gap: 6px 20px;
+            margin: 12px 0 8px 0;
+            padding: 14px 18px;
+            background: #f7f9fc;
+            border-radius: 10px;
+            border-left: 4px solid #003366;
+            width: 100%;
+            align-items: baseline;
+        }
+
+        .detail-row {
+            display: contents;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #003366;
+            text-align: left;
+            padding: 2px 0;
+        }
+
+        .detail-value {
+            color: #1e1e1e;
+            text-align: left;
+            padding: 2px 0;
+        }
+
+        .detail-full {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            padding: 6px 0 0 0;
+            border-top: 1px dashed #dce3ec;
+            margin-top: 4px;
+        }
+
+        .detail-full .detail-label {
+            min-width: 180px;
+        }
+
+        .prereq-list {
+            list-style: disc;
+            padding-left: 20px;
+            margin-top: 4px;
+            width: 100%;
+        }
+
+        .prereq-list li {
+            margin-bottom: 2px;
+        }
+
+        /* --- Listas de ementa, programa, apoio e bibliografia --- */
+        .content-list {
+            width: 100%;
+            padding-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .content-list li {
+            margin-bottom: 6px;
+            font-size: 1.02rem;
+            color: #1e1e1e;
+        }
+
+        .content-list li strong {
+            color: #003366;
+        }
+
+        .sub-list {
+            list-style: decimal;
+            padding-left: 22px;
+            margin-top: 6px;
+            margin-bottom: 6px;
+        }
+
+        .sub-list li {
+            margin-bottom: 4px;
+            font-size: 0.96rem;
+            color: #2c3a4a;
+        }
+
+        .support-box {
+            width: 100%;
+            margin: 10px 0 14px 0;
+            padding: 14px 18px;
+            background: #f7f9fc;
+            border-radius: 10px;
+            border-left: 4px solid #006633;
+        }
+
+        .support-box p {
+            margin-bottom: 8px;
+            font-size: 0.98rem;
+        }
+
+        .support-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .bib-item {
+            margin-bottom: 10px;
+            font-size: 0.98rem;
+            padding-left: 4px;
+            text-align: left;
+            width: 100%;
+        }
+
+        .bib-item strong {
+            color: #003366;
+        }
+
+        /* --- Barra de navegação de cada seção (Topo + Wiki + GitHub) --- */
+        .section-nav {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed #e6edf3;
+            font-size: 0.82rem;
+            color: #5a6a7a;
+        }
+
+        .section-nav a {
+            color: #003366;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .section-nav a:hover {
+            color: #006633;
+            text-decoration: underline;
+        }
+
+        .sep {
+            color: #8a9aaa;
+            margin: 0 4px;
+        }
+
+        /* --- Rodapé principal (duas linhas) --- */
+        .footer {
+            margin-top: 32px;
+            font-size: 0.85rem;
+            color: #1e1e1e;
+            border-top: 2px solid #e6edf3;
+            padding-top: 18px;
+            text-align: center;
+            width: 100%;
+            line-height: 1.8;
+        }
+
+        .footer-line {
+            margin-bottom: 4px;
+        }
+
+        .footer-line:last-child {
+            margin-bottom: 0;
+            color: #3a4a5a;
+        }
+
+        .footer a {
+            color: #0066cc;
+            text-decoration: underline;
+        }
+
+        .footer a:hover {
+            color: #003366;
+        }
+
+        /* --- Responsivo --- */
+        @media (max-width: 640px) {
+            body {
+                padding: 12px 10px;
+            }
+            .container {
+                padding: 16px 8px;
+            }
+            .main-title,
+            .subhead {
+                font-size: 1rem;
+            }
+            h2 {
+                font-size: 1.15rem;
+            }
+            h3 {
+                font-size: 1.05rem;
+            }
+            p,
+            .link-list li,
+            .detail-value,
+            .content-list li,
+            .bib-item {
+                font-size: 0.96rem;
+            }
+            .detail-grid {
+                grid-template-columns: minmax(130px, 170px) 1fr;
+                gap: 4px 10px;
+                padding: 12px 14px;
+            }
+            .support-box {
+                padding: 12px 14px;
+            }
+            .course-title {
+                font-size: 1.15rem;
+            }
+            .logo-container img {
+                width: 80px;
+                height: 80px;
+            }
+            .footer,
+            .section-nav,
+            .prof-info .prof-link {
+                font-size: 0.78rem;
+            }
+            .content-list {
+                padding-left: 16px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            body {
+                padding: 8px 6px;
+            }
+            .container {
+                padding: 12px 6px;
+            }
+            .main-title,
+            .subhead {
+                font-size: 0.95rem;
+            }
+            .detail-grid {
+                grid-template-columns: 1fr;
+                padding: 10px 12px;
+            }
+            .course-title {
+                font-size: 1rem;
+            }
+            .logo-container img {
+                width: 60px;
+                height: 60px;
+            }
+            .footer,
+            .section-nav,
+            .prof-info .prof-link {
+                font-size: 0.72rem;
+            }
+            .content-list {
+                padding-left: 12px;
+            }
+        }
+    </style>
+</head>
+<body id="topo">
+
+    <div class="container">
+
+        <!-- CABEÇALHO -->
+        <div class="logo-container">
+            <img
+                src="https://raw.githubusercontent.com/chaffim/PCE1/main/logos/PCE1-logo_campus.png"
+                alt="PCE1 Logo"
+                width="100"
+                height="100"
+            />
+        </div>
+
+        <div class="main-title">
+            PCE1 — Prática de Circuitos Eletrônicos 1
+        </div>
+
+        <p class="subhead">
+            <strong>Disciplina Obrigatória de Graduação em Engenharia Eletrônica</strong><br />
+            Faculdade de Ciências e Tecnologias em Engenharia - FCTE<br />
+            Universidade de Brasília – UnB
+        </p>
+
+        <p class="course-title">
+            FGA0069 – PRÁTICA DE CIRCUITOS ELETRÔNICOS 1
+        </p>
+
+        <span class="mandatory-badge">Componente Curricular Obrigatório — Engenharia Eletrônica (FCTE/UnB)</span>
+
+        <p class="prof-info">
+            <span class="highlight">Prof. Marcus Chaffim</span><br />
+            <span class="prof-link">
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <span class="sep">|</span>
+                <a href="https://orcid.org/0000-0001-5876-9910" target="_blank" rel="noopener noreferrer">ORCID</a>
+                <span class="sep">|</span>
+                <a href="https://www.linkedin.com/in/chaffim/?locale=en-US" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <span class="sep">|</span>
+                <a href="https://scholar.google.com.br/citations?user=Dp-Z0gcAAAAJ&hl=pt-BR" target="_blank" rel="noopener noreferrer">Google Acadêmico</a>
+                <span class="sep">|</span>
+                <a href="https://linktr.ee/chaffim" target="_blank" rel="noopener noreferrer">Linktree</a>
+            </span>
+        </p>
+
+        <!-- ========== PLANO DE ENSINO 2026-02 ========== -->
+        <section id="plano-de-ensino">
+            <h2>📄 Plano de Ensino 2026-02</h2>
+            <p class="section-subtitle">Prática de Circuitos Eletrônicos 1 — Laboratório Experimental e Simulação Computacional</p>
+
+            <ul class="link-list">
+                <li>
+                    <a href="https://github.com/chaffim/PCE1/blob/main/docs/Ementa_PCE1_2026-02_-_Turmas_02-e-03_-_Prof_Chaffim_.pdf" target="_blank" rel="noopener noreferrer">
+                        Acesse o PDF do plano de ensino (2026/02 — Turmas 02 e 03)
+                    </a>
+                </li>
+                <li>
+                    <a href="https://sigaa.unb.br/sigaa/link/public/ensino/visualizarComponente/178809" target="_blank" rel="noopener noreferrer">
+                        SIGAA - Resumo do Componente Curricular (Código: FGA0069)
+                    </a>
+                </li>
+                <li>
+                    <a href="https://github.com/chaffim/PCE1/wiki" target="_blank" rel="noopener noreferrer">
+                        Acesse a Wiki da disciplina (PCE1 – Wiki no GitHub)
+                    </a>
+                </li>
+                <li>
+                    <a href="https://github.com/chaffim/PCE1" target="_blank" rel="noopener noreferrer">
+                        Acesse o repositório de roteiros, simulações e materiais (GitHub PCE1)
+                    </a>
+                </li>
+            </ul>
+
+            <div class="detail-grid">
+                <div class="detail-row">
+                    <span class="detail-label">Semestre</span>
+                    <span class="detail-value">2026/02</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Turmas</span>
+                    <span class="detail-value">Turmas 02 e 03</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Código / Natureza</span>
+                    <span class="detail-value"><strong>FGA0069</strong> — Prática de Circuitos Eletrônicos 1 (Obrigatória)</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Modalidade</span>
+                    <span class="detail-value">Presencial (atividades práticas em laboratório e simulação computacional)</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Créditos</span>
+                    <span class="detail-value">2 integralizáveis</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Carga horária total</span>
+                    <span class="detail-value">30 horas (0 h teórica; 30 h prática; 0 h EaD)</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Carga horária semanal</span>
+                    <span class="detail-value">4 horas (2 h de atividades presenciais em laboratório + 2 h de estudo)</span>
+                </div>
+
+                <div class="detail-full">
+                    <span class="detail-label">Pré-requisitos</span>
+                    <div class="detail-value">
+                        Para cursar a disciplina, é necessário ter sido aprovado em <strong>pelo menos uma</strong> das seguintes disciplinas:
+                        <ul class="prereq-list">
+                            <li><strong>MAT0048</strong> – Equações Diferenciais 1; <strong>OU</strong></li>
+                            <li><strong>MAT0026</strong> – Cálculo 2; <strong>OU</strong></li>
+                            <li><strong>FGA0127</strong> – Equações Diferenciais Ordinárias.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-nav">
+                <a href="#topo">&uarr; Topo</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/PCE1/wiki" target="_blank" rel="noopener noreferrer">Wiki PCE1</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub (Prof. Marcus Chaffim) &rarr;</a>
+            </div>
+        </section>
+
+        <!-- ========== EMENTA ========== -->
+        <section id="ementa">
+            <h2>📘 Ementa</h2>
+            <ol class="content-list">
+                <li>Instrumentação Básica de Laboratório e Normas de Segurança;</li>
+                <li>Medidas Elétricas, Leis Fundamentais e Teoremas de Circuitos Lineares;</li>
+                <li>Resposta Transitória de Circuitos de Primeira e Segunda Ordem (RC, RL e RLC);</li>
+                <li>Análise em Regime Permanente Senoidal, Defasagem e Resposta em Frequência;</li>
+                <li>Diodos Semicondutores e Circuitos Retificadores, Ceifadores, Grampeadores e Reguladores Zener;</li>
+                <li>Introdução Experimental a Dispositivos Semicondutores Ativos e Amplificadores Básicos;</li>
+                <li>Simulação Computacional de Circuitos Eletrônicos (QUCS / SPICE).</li>
+            </ol>
+
+            <div class="section-nav">
+                <a href="#topo">&uarr; Topo</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/PCE1/wiki" target="_blank" rel="noopener noreferrer">Wiki PCE1</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub (Prof. Marcus Chaffim) &rarr;</a>
+            </div>
+        </section>
+
+        <!-- ========== PROGRAMA ========== -->
+        <section id="programa">
+            <h2>📖 Programa</h2>
+            <ol class="content-list">
+                <li><strong>Segurança e instrumentação de bancada</strong>: normas de segurança em laboratório, matriz de contatos (protoboard), código de cores de resistores, multímetro digital, fonte de alimentação DC simétrica, gerador de funções e osciloscópio digital;</li>
+                <li><strong>Circuitos resistivos em corrente contínua</strong>: verificação experimental da Lei de Ohm, Leis de Kirchhoff das tensões e das correntes, divisores de tensão e de corrente, superposição, equivalentes de Thévenin e de Norton e máxima transferência de potência;</li>
+                <li><strong>Circuitos dinâmicos no domínio do tempo</strong>: resposta ao degrau e resposta natural de circuitos RC, RL e RLC (subamortecido, criticamente amortecido e superamortecido) observadas no osciloscópio;</li>
+                <li><strong>Regime permanente senoidal e resposta em frequência</strong>: medição de amplitude, período, frequência e defasagem entre formas de onda; filtros passivos RC e RLC (passa-baixas, passa-altas e passa-faixa) e levantamento experimental de curvas de resposta em frequência;</li>
+                <li><strong>Diodos semicondutores e aplicações</strong>: levantamento da curva característica I–V do diodo de junção e do diodo Zener, retificadores de meia onda e onda completa (em ponte e com derivação central), filtragem capacitiva, regulação de tensão com diodo Zener e circuitos ceifadores e grampeadores;</li>
+                <li><strong>Dispositivos ativos e circuitos básicos</strong>: polarização e operação básica de transistores e/ou amplificadores operacionais em configurações fundamentais;</li>
+                <li><strong>Simulação computacional de circuitos</strong>: modelagem de esquemáticos, análise DC, varredura paramétrica, resposta transitória (Laplace/degrau) e análise AC no QUCS e GNU Octave para validação prévia dos roteiros experimentais.</li>
+            </ol>
+
+            <div class="section-nav">
+                <a href="#topo">&uarr; Topo</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/PCE1/wiki" target="_blank" rel="noopener noreferrer">Wiki PCE1</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub (Prof. Marcus Chaffim) &rarr;</a>
+            </div>
+        </section>
+
+        <!-- ========== MATERIAIS DE APOIO E SIMULAÇÃO ========== -->
+        <section id="materiais-apoio">
+            <h2>💻 Materiais de Apoio e Simulação</h2>
+            <p class="section-subtitle">
+                <strong>Ferramentas computacionais:</strong>
+                <a href="https://qucs.sourceforge.net/" target="_blank" rel="noopener noreferrer">QUCS (Quite Universal Circuit Simulator)</a>
+                <span class="sep">&middot;</span>
+                <a href="https://octave.org/" target="_blank" rel="noopener noreferrer">GNU Octave</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/PCE1" target="_blank" rel="noopener noreferrer">Roteiros e Esquemáticos (GitHub PCE1)</a>
+            </p>
+
+            <div class="support-box">
+                <p>
+                    <strong>Tutoriais sobre Aplicações Computacionais — Apostila com Resoluções de Exercícios usando QUCS e Octave</strong><br />
+                    Material de apoio voltado às disciplinas de Teoria e Prática de Circuitos Eletrônicos 1 (TCE1/PCE1), elaborado pelo Prof. Euler Garcia e pelo tutor Dario Descartes, reunindo resoluções passo a passo em quatro módulos práticos:
+                </p>
+                <ol class="sub-list">
+                    <li>Potência DC e Análise de Correntes de Malha;</li>
+                    <li>Simulação DC com Varredura de Parâmetros e Análise das Tensões Nodais;</li>
+                    <li>Aplicação da Transformada de Laplace e Função Degrau;</li>
+                    <li>Regime Permanente Senoidal e Defasagem entre Ondas.</li>
+                </ol>
+                <p>
+                    <a href="https://github.com/chaffim/PCE1/blob/main/docs/4_Tutoriais_TCE1_PCE1_QUCS.pdf" target="_blank" rel="noopener noreferrer">
+                        Acesse a apostila completa: 4 Tutoriais TCE1/PCE1 – QUCS e Octave (PDF)
+                    </a>
+                </p>
+            </div>
+
+            <div class="section-nav">
+                <a href="#topo">&uarr; Topo</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/PCE1/wiki" target="_blank" rel="noopener noreferrer">Wiki PCE1</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub (Prof. Marcus Chaffim) &rarr;</a>
+            </div>
+        </section>
+
+        <!-- ========== BIBLIOGRAFIA ========== -->
+        <section id="referencias">
+            <h2>📚 Referências Bibliográficas</h2>
+
+            <h3>Bibliografia Básica</h3>
+
+            <div class="bib-item">
+                <strong>R. L. Boylestad e L. Nashelsky</strong>, <em>Dispositivos Eletrônicos e Teoria de Circuitos</em>, 11th ed. Pearson, 2013. ISBN: 9788564574212.
+            </div>
+            <div class="bib-item">
+                <strong>A. S. Sedra e K. C. Smith</strong>, <em>Microeletrônica</em>, 5th ed. Pearson, 2007. ISBN: 9788576050223.
+            </div>
+            <div class="bib-item">
+                <strong>C. K. Alexander e M. N. O. Sadiku</strong>, <em>Fundamentos de Circuitos Elétricos</em>, 5th ed. AMGH, 2013. ISBN: 9788580551723.
+            </div>
+            <div class="bib-item">
+                <strong>J. W. Nilsson e S. A. Riedel</strong>, <em>Circuitos Elétricos</em>, 10th ed. Pearson, 2016. ISBN: 9788543004785.
+            </div>
+
+            <h3>Bibliografia Complementar</h3>
+
+            <div class="bib-item">
+                <strong>A. P. Malvino e D. J. Bates</strong>, <em>Eletrônica</em>, vols. 1 e 2, 8th ed. AMGH, 2016. ISBN: 9788580555769.
+            </div>
+            <div class="bib-item">
+                <strong>B. Razavi</strong>, <em>Fundamentos de Microeletrônica</em>, 2nd ed. LTC, 2013. ISBN: 9788521621478.
+            </div>
+            <div class="bib-item">
+                <strong>R. C. Dorf e J. A. Svoboda</strong>, <em>Introdução aos Circuitos Elétricos</em>, 9th ed. LTC, 2016. ISBN: 9788521630838.
+            </div>
+            <div class="bib-item">
+                <strong>P. Horowitz e W. Hill</strong>, <em>The Art of Electronics</em>, 3rd ed. Cambridge University Press, 2015. ISBN: 978-0-521-80926-9.
+            </div>
+            <div class="bib-item">
+                <strong>A. Pertence Jr.</strong>, <em>Amplificadores Operacionais e Filtros Ativos</em>, 8th ed. Bookman, 2015. ISBN: 9788582602928.
+            </div>
+
+            <div class="section-nav">
+                <a href="#topo">&uarr; Topo</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/PCE1/wiki" target="_blank" rel="noopener noreferrer">Wiki PCE1</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub (Prof. Marcus Chaffim) &rarr;</a>
+            </div>
+        </section>
+
+        <!-- ========== RODAPÉ PRINCIPAL ========== -->
+        <footer class="footer">
+            <div class="footer-line">
+                <a href="https://github.com/chaffim/PCE1" target="_blank" rel="noopener noreferrer">PCE1</a>
+                <span class="sep">|</span>
+                <a href="https://github.com/chaffim/PCE1/wiki" target="_blank" rel="noopener noreferrer">Wiki</a>
+                <span class="sep">|</span>
+                <a href="https://sigaa.unb.br/sigaa/link/public/ensino/visualizarComponente/178809" target="_blank" rel="noopener noreferrer">SIGAA (FGA0069)</a>
+                <span class="sep">|</span>
+                <a href="https://eletronica.unb.br/" target="_blank" rel="noopener noreferrer">Engenharia Eletrônica</a>
+                <span class="sep">|</span>
+                <a href="https://fcte.unb.br/" target="_blank" rel="noopener noreferrer">Faculdade de Ciências e Tecnologias em Engenharia</a>
+                <span class="sep">|</span>
+                <a href="https://www.unb.br/" target="_blank" rel="noopener noreferrer">Universidade de Brasília</a>
+            </div>
+            <div class="footer-line">
+                &middot; Prof. Marcus Chaffim - <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>
