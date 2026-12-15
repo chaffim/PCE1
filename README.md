@@ -23,7 +23,7 @@
 
 [SIGAA - Resumo do Componente Curricular (Código: FGA0069)](https://sigaa.unb.br/sigaa/link/public/ensino/visualizarComponente/178809)
 
-Créditos: 2 integralizáveis; Carga horária total: 30 horas (0 h teórica; 30 h prática; 0 h EaD). Carga horária semanal prevista: 4 horas (2 horas de atividades presenciais em laboratório; 2 horas de estudo).
+Créditos: 2 integralizáveis; Carga horária total: 30 horas (0 h teórica; 30 h prática). Carga horária semanal prevista: 4 horas (2 horas de atividades presenciais em laboratório; 2 horas de estudo).
 
 ### PRÉ-REQUISITOS:
 Para cursar a disciplina, é necessário ter sido aprovado em **pelo menos uma** das seguintes disciplinas:
