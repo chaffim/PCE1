@@ -1,5 +1,7 @@
+![UnB | FCTE | Engenharia Eletrônica](https://github.com/chaffim/unb/blob/main/logotipos/logoEngenhariaEletronicaFCTEkfg100px.png?raw=true)
+
 # PCE1
-**Prática de Circuitos Eletrônicos 1 (PCE1)**
+**FGA0069 - Prática de Circuitos Eletrônicos 1 ([PCE1](https://github.com/chaffim/PCE1))**
 <br />
 
 *Disciplina Obrigatória de Graduação em Engenharia Eletrônica da Universidade de Brasília - UnB*
