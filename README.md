@@ -1,1 +1,41 @@
 # PCE1
+**Prática de Circuitos Eletrônicos 1 (PCE1)**
+<br />
+
+*Disciplina Obrigatória de Graduação em Engenharia Eletrônica da Universidade de Brasília - UnB*
+
+
+---
+
+
+> **Prof. Marcus Chaffim** - UnB | FCTE | Engenharia Eletrônica | [Docentes](https://eletronica.unb.br/corpo-docente/)  
+
+>> LinkedIn -- [Marcus Chaffim](https://www.linkedin.com/in/chaffim/?locale=en-US)  
+>> Google Acadêmico -- [Prof. Marcus Chaffim](https://scholar.google.com.br/citations?user=Dp-Z0gcAAAAJ&hl=pt-BR)  
+>> ORCID -- https://orcid.org/0000-0001-5876-9910  
+>> Linktree -- [Marcus Chaffim (demais links)](https://linktr.ee/chaffim)  
+
+
+---
+
+
+## FGA0069 – PRÁTICA DE CIRCUITOS ELETRÔNICOS 1
+
+[SIGAA - Resumo do Componente Curricular (Código: FGA0069)](https://sigaa.unb.br/sigaa/link/public/ensino/visualizarComponente/178809)
+
+Créditos: 2 integralizáveis; Carga horária total: 30 horas (0 h teórica; 30 h prática; 0 h EaD). Carga horária semanal prevista: 4 horas (2 horas de atividades presenciais em laboratório; 2 horas de estudo).
+
+### PRÉ-REQUISITOS:
+Para cursar a disciplina, é necessário ter sido aprovado em **pelo menos uma** das seguintes disciplinas:
+
+- MAT0048 – Equações Diferenciais 1; **OU**
+- MAT0026 – Cálculo 2; **OU**
+- FGA0127 – Equações Diferenciais Ordinárias.
+
+
+---
+
+
+### Detalhes sobre a Oferta mais recente na UnB | FCTE:
+
+[PCE1 - Wiki](https://github.com/chaffim/PCE1/wiki)
