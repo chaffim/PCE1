@@ -90,6 +90,18 @@
             margin: 4px 0 8px 0;
         }
 
+        .software-badge {
+            display: inline-block;
+            background: #e6f2ec;
+            color: #006633;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 1px 10px;
+            border-radius: 12px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
         .prof-info {
             margin-top: 6px;
             text-align: center;
@@ -128,9 +140,9 @@
         }
 
         h3 {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             font-weight: 600;
-            margin-top: 24px;
+            margin-top: 20px;
             margin-bottom: 7px;
             color: #003366;
             width: 100%;
@@ -278,7 +290,7 @@
 
         .support-box {
             width: 100%;
-            margin: 10px 0 14px 0;
+            margin: 6px 0 14px 0;
             padding: 14px 18px;
             background: #f7f9fc;
             border-radius: 10px;
@@ -529,8 +541,18 @@
                 </div>
 
                 <div class="detail-row">
-                    <span class="detail-label">Turmas</span>
-                    <span class="detail-value">Turmas 02 e 03</span>
+                    <span class="detail-label">Turmas e Horários</span>
+                    <span class="detail-value"><strong>Turma 02</strong> (6M12 — sextas-feiras, 08h00 às 09h50) e <strong>Turma 03</strong> (4M12 — quartas-feiras, 08h00 às 09h50)</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Local</span>
+                    <span class="detail-value">Laboratório NEI, UED, FCTE-UnB, Campus do Gama</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Atendimento extraclasse</span>
+                    <span class="detail-value">UED, Sala 11, quarta-feira, 12h00 às 13h00 (mediante agendamento prévio)</span>
                 </div>
 
                 <div class="detail-row">
@@ -539,23 +561,8 @@
                 </div>
 
                 <div class="detail-row">
-                    <span class="detail-label">Modalidade</span>
-                    <span class="detail-value">Presencial (atividades práticas em laboratório e simulação computacional)</span>
-                </div>
-
-                <div class="detail-row">
-                    <span class="detail-label">Créditos</span>
-                    <span class="detail-value">2 integralizáveis</span>
-                </div>
-
-                <div class="detail-row">
-                    <span class="detail-label">Carga horária total</span>
-                    <span class="detail-value">30 horas (0 h teórica; 30 h prática; 0 h EaD)</span>
-                </div>
-
-                <div class="detail-row">
-                    <span class="detail-label">Carga horária semanal</span>
-                    <span class="detail-value">4 horas (2 h de atividades presenciais em laboratório + 2 h de estudo)</span>
+                    <span class="detail-label">Créditos e Carga Horária</span>
+                    <span class="detail-value">2 integralizáveis — 30 horas totais (0 h teórica; 30 h prática; 4 h/semana)</span>
                 </div>
 
                 <div class="detail-full">
@@ -589,8 +596,8 @@
                 <li>Resposta Transitória de Circuitos de Primeira e Segunda Ordem (RC, RL e RLC);</li>
                 <li>Análise em Regime Permanente Senoidal, Defasagem e Resposta em Frequência;</li>
                 <li>Diodos Semicondutores e Circuitos Retificadores, Ceifadores, Grampeadores e Reguladores Zener;</li>
-                <li>Introdução Experimental a Dispositivos Semicondutores Ativos e Amplificadores Básicos;</li>
-                <li>Simulação Computacional de Circuitos Eletrônicos (QUCS / SPICE).</li>
+                <li>Circuitos com Amplificadores Operacionais (Configurações Básicas, Integradores e Diferenciadores);</li>
+                <li>Simulação Computacional de Circuitos Eletrônicos (Qucs-S / SPICE e GNU Octave).</li>
             </ol>
 
             <div class="section-nav">
@@ -604,15 +611,15 @@
 
         <!-- ========== PROGRAMA ========== -->
         <section id="programa">
-            <h2>📖 Programa</h2>
+            <h2>📖 Programa e Testes Experimentais</h2>
             <ol class="content-list">
-                <li><strong>Segurança e instrumentação de bancada</strong>: normas de segurança em laboratório, matriz de contatos (protoboard), código de cores de resistores, multímetro digital, fonte de alimentação DC simétrica, gerador de funções e osciloscópio digital;</li>
-                <li><strong>Circuitos resistivos em corrente contínua</strong>: verificação experimental da Lei de Ohm, Leis de Kirchhoff das tensões e das correntes, divisores de tensão e de corrente, superposição, equivalentes de Thévenin e de Norton e máxima transferência de potência;</li>
-                <li><strong>Circuitos dinâmicos no domínio do tempo</strong>: resposta ao degrau e resposta natural de circuitos RC, RL e RLC (subamortecido, criticamente amortecido e superamortecido) observadas no osciloscópio;</li>
-                <li><strong>Regime permanente senoidal e resposta em frequência</strong>: medição de amplitude, período, frequência e defasagem entre formas de onda; filtros passivos RC e RLC (passa-baixas, passa-altas e passa-faixa) e levantamento experimental de curvas de resposta em frequência;</li>
-                <li><strong>Diodos semicondutores e aplicações</strong>: levantamento da curva característica I–V do diodo de junção e do diodo Zener, retificadores de meia onda e onda completa (em ponte e com derivação central), filtragem capacitiva, regulação de tensão com diodo Zener e circuitos ceifadores e grampeadores;</li>
-                <li><strong>Dispositivos ativos e circuitos básicos</strong>: polarização e operação básica de transistores e/ou amplificadores operacionais em configurações fundamentais;</li>
-                <li><strong>Simulação computacional de circuitos</strong>: modelagem de esquemáticos, análise DC, varredura paramétrica, resposta transitória (Laplace/degrau) e análise AC no QUCS e GNU Octave para validação prévia dos roteiros experimentais.</li>
+                <li><strong>TE1 — Bancada de Eletrônica AC e DC (Exp. 00 &amp; Exp. 01)</strong>: normas de segurança em laboratório, familiarização com a bancada, matriz de contatos (protoboard), código de cores de resistores, multímetro digital, fonte DC, gerador de funções, sinais AC e osciloscópio digital;</li>
+                <li><strong>TE2 — Fundamentos de Análise de Circuitos (Exp. 02 &amp; Exp. 03)</strong>: verificação experimental da Lei de Ohm, Leis de Kirchhoff das tensões e das correntes, divisores de tensão e de corrente e análise de circuitos resistivos;</li>
+                <li><strong>TE3 — Comportamento de Capacitores e Indutores (Exp. 04 &amp; Exp. 05)</strong>: análise temporal (resposta ao degrau e resposta natural de circuitos RC e RL) e análise em frequência (defasagem e filtros passivos);</li>
+                <li><strong>TE4 — Comportamento de Circuitos (Exp. 06 &amp; Exp. 07)</strong>: resposta transitória e em frequência de circuitos de segunda ordem RLC e caracterização experimental de circuitos com diodo semicondutor;</li>
+                <li><strong>TE5 — Circuitos com Amplificadores (Exp. 09 &amp; Exp. 10)</strong>: circuitos básicos com amplificador operacional (inversor, não-inversor, somador, seguidor de tensão) e circuitos integradores e diferenciadores com amplificador operacional;</li>
+                <li><strong>TE6 — Circuito Retificador AC/DC (Exp. 08)</strong>: circuitos retificadores com diodos (meia onda e onda completa), filtragem capacitiva e regulação;</li>
+                <li><strong>Simulação computacional (TE0 e etapas SI/CE)</strong>: modelagem de esquemáticos, análise DC, varredura paramétrica, resposta transitória (Laplace/degrau) e análise AC no Qucs-S (QUCS with SPICE) e GNU Octave.</li>
             </ol>
 
             <div class="section-nav">
@@ -629,13 +636,52 @@
             <h2>💻 Materiais de Apoio e Simulação</h2>
             <p class="section-subtitle">
                 <strong>Ferramentas computacionais:</strong>
-                <a href="https://qucs.sourceforge.net/" target="_blank" rel="noopener noreferrer">QUCS (Quite Universal Circuit Simulator)</a>
+                <a href="https://ra3xdh.github.io" target="_blank" rel="noopener noreferrer">Qucs-S (Qucs with SPICE)</a>
                 <span class="sep">&middot;</span>
-                <a href="https://octave.org/" target="_blank" rel="noopener noreferrer">GNU Octave</a>
+                <a href="https://www.gnu.org/software/octave/download" target="_blank" rel="noopener noreferrer">GNU Octave</a>
                 <span class="sep">&middot;</span>
                 <a href="https://github.com/chaffim/PCE1" target="_blank" rel="noopener noreferrer">Roteiros e Esquemáticos (GitHub PCE1)</a>
             </p>
 
+            <h3>Software Indicado e Instalação</h3>
+            <div class="support-box">
+                <p>
+                    <strong>Qucs-S: Qucs with SPICE</strong> <span class="software-badge">Software indicado para a disciplina</span><br />
+                    Instalador e versões atualizadas disponíveis na página oficial do projeto:
+                    <a href="https://ra3xdh.github.io" target="_blank" rel="noopener noreferrer">Instalador do Qucs-S (ra3xdh.github.io)</a>
+                </p>
+                <p>
+                    <strong>Integração com GNU Octave:</strong><br />
+                    Para a integração com o Qucs-S, a versão mais atual do Octave pode ser obtida a partir do endereço oficial:
+                    <a href="https://www.gnu.org/software/octave/download" target="_blank" rel="noopener noreferrer">Download do GNU Octave (gnu.org/software/octave/download)</a>
+                </p>
+            </div>
+
+            <h3>Documentação, Manuais e Exemplos (QUCS / Qucs-S)</h3>
+            <ul class="content-list">
+                <li>
+                    <strong>Documentação de Ajuda do QUCS (Português):</strong>
+                    <a href="https://qucs-help.readthedocs.io/pt_BR/latest/" target="_blank" rel="noopener noreferrer">Ajuda online do QUCS em PT-BR (Read the Docs)</a>
+                </li>
+                <li>
+                    <strong>Arquivo de Ajuda do QUCS em PDF:</strong>
+                    <a href="https://qucs-help.readthedocs.io/_/downloads/pt_BR/latest/pdf/" target="_blank" rel="noopener noreferrer">qucs-help-readthedocs-io-pt_BR-latest.pdf</a>
+                </li>
+                <li>
+                    <strong>Outros formatos da Ajuda do QUCS (EPUB, HTML offline):</strong>
+                    <a href="https://readthedocs.org/projects/qucs-help-pt-br/downloads" target="_blank" rel="noopener noreferrer">Downloads da documentação QUCS PT-BR (Read the Docs)</a>
+                </li>
+                <li>
+                    <strong>Exemplos práticos e circuitos modelo:</strong>
+                    <a href="https://github.com/Qucs/qucs/wiki/Examples" target="_blank" rel="noopener noreferrer">QUCS Wiki – Examples (GitHub)</a>
+                </li>
+                <li>
+                    <strong>Referência de componentes:</strong>
+                    <a href="http://qucs.github.io/qucs-manual/0.0.19/html-pt_BR/component_reference.html" target="_blank" rel="noopener noreferrer">QUCS – Referência (Lista de componentes em PT-BR)</a>
+                </li>
+            </ul>
+
+            <h3>Apostila de Tutoriais (QUCS e Octave)</h3>
             <div class="support-box">
                 <p>
                     <strong>Tutoriais sobre Aplicações Computacionais — Apostila com Resoluções de Exercícios usando QUCS e Octave</strong><br />
@@ -667,37 +713,49 @@
         <section id="referencias">
             <h2>📚 Referências Bibliográficas</h2>
 
+            <div class="support-box">
+                <p>
+                    <strong>Acesso remoto via BCE-UnB:</strong> os livros indicados estão disponíveis em meio digital pelas bases de e-books da Universidade de Brasília gerenciadas pela Biblioteca Central. Para visualizar, utilize suas credenciais institucionais (<strong>CPF</strong> e <strong>senha de empréstimo de livros</strong> usada na BCE-UnB) conforme orientações disponíveis na página de <a href="https://bce.unb.br/bases-de-dados-de-acesso-restrito/" target="_blank" rel="noopener noreferrer">Bases de Dados e Ebooks de Acesso Restrito da BCE-UnB</a>.
+                </p>
+                <p>
+                    Para consulta a outros títulos e serviços digitais, acesse o <a href="https://www.bce.unb.br/" target="_blank" rel="noopener noreferrer">sítio principal da BCE-UnB</a>.
+                </p>
+            </div>
+
             <h3>Bibliografia Básica</h3>
 
             <div class="bib-item">
-                <strong>R. L. Boylestad e L. Nashelsky</strong>, <em>Dispositivos Eletrônicos e Teoria de Circuitos</em>, 11th ed. Pearson, 2013. ISBN: 9788564574212.
+                <strong>R. E. Thomas, A. J. Rosa e G. J. Toussaint</strong>, <em>Análise e Projeto de Circuitos Elétricos Lineares</em>. Grupo A, 2011. ISBN: 9788577808830. <a href="https://integrada.minhabiblioteca.com.br/books/9788577808830" target="_blank" rel="noopener noreferrer">Minha Biblioteca</a>
             </div>
             <div class="bib-item">
-                <strong>A. S. Sedra e K. C. Smith</strong>, <em>Microeletrônica</em>, 5th ed. Pearson, 2007. ISBN: 9788576050223.
+                <strong>R. C. Dorf e J. A. Svoboda</strong>, <em>Introdução aos Circuitos Elétricos</em>, 9ª ed. Grupo GEN, 2016. ISBN: 9788521631309. <a href="https://integrada.minhabiblioteca.com.br/books/9788521631309" target="_blank" rel="noopener noreferrer">Minha Biblioteca</a>
             </div>
             <div class="bib-item">
-                <strong>C. K. Alexander e M. N. O. Sadiku</strong>, <em>Fundamentos de Circuitos Elétricos</em>, 5th ed. AMGH, 2013. ISBN: 9788580551723.
-            </div>
-            <div class="bib-item">
-                <strong>J. W. Nilsson e S. A. Riedel</strong>, <em>Circuitos Elétricos</em>, 10th ed. Pearson, 2016. ISBN: 9788543004785.
+                <strong>J. D. Irwin e R. M. Nelms</strong>, <em>Análise Básica de Circuitos para Engenharia</em>, 10ª ed. Grupo GEN, 2013. ISBN: 9788521623205. <a href="https://integrada.minhabiblioteca.com.br/books/978-85-216-2320-5" target="_blank" rel="noopener noreferrer">Minha Biblioteca</a>
             </div>
 
             <h3>Bibliografia Complementar</h3>
 
             <div class="bib-item">
-                <strong>A. P. Malvino e D. J. Bates</strong>, <em>Eletrônica</em>, vols. 1 e 2, 8th ed. AMGH, 2016. ISBN: 9788580555769.
+                <strong>J. W. Nilsson e S. A. Riedel</strong>, <em>Circuitos Elétricos</em>, 10ª ed. Pearson Education do Brasil, 2015. ISBN: 9788543004785. <a href="https://plataforma.bvirtual.com.br/Acervo/Publicacao/186730" target="_blank" rel="noopener noreferrer">Biblioteca Virtual Universitária da Pearson</a>
             </div>
             <div class="bib-item">
-                <strong>B. Razavi</strong>, <em>Fundamentos de Microeletrônica</em>, 2nd ed. LTC, 2013. ISBN: 9788521621478.
+                <strong>C. K. Alexander e M. N. O. Sadiku</strong>, <em>Fundamentos de Circuitos Elétricos com Aplicações</em>. Grupo A, 2013. ISBN: 9788580551730. <a href="https://integrada.minhabiblioteca.com.br/books/9788580551730" target="_blank" rel="noopener noreferrer">Minha Biblioteca</a>
             </div>
             <div class="bib-item">
-                <strong>R. C. Dorf e J. A. Svoboda</strong>, <em>Introdução aos Circuitos Elétricos</em>, 9th ed. LTC, 2016. ISBN: 9788521630838.
+                <strong>A. Malvino e D. J. Bates</strong>, <em>Eletrônica</em>. Grupo A, 2011. ISBN: 9788580550504. <a href="https://integrada.minhabiblioteca.com.br/books/9788580550504" target="_blank" rel="noopener noreferrer">Minha Biblioteca</a>
             </div>
             <div class="bib-item">
-                <strong>P. Horowitz e W. Hill</strong>, <em>The Art of Electronics</em>, 3rd ed. Cambridge University Press, 2015. ISBN: 978-0-521-80926-9.
+                <strong>W. H. Hayt Jr., J. E. Kemmerly e S. M. Durbin</strong>, <em>Análise de Circuitos em Engenharia</em>, 8ª ed. Grupo A, 2014. <a href="https://integrada.minhabiblioteca.com.br/books/9788580553840" target="_blank" rel="noopener noreferrer">Minha Biblioteca</a>
             </div>
             <div class="bib-item">
-                <strong>A. Pertence Jr.</strong>, <em>Amplificadores Operacionais e Filtros Ativos</em>, 8th ed. Bookman, 2015. ISBN: 9788582602928.
+                <strong>R. L. Boylestad e L. Nashelsky</strong>, <em>Dispositivos Eletrônicos e Teoria de Circuitos</em>, 11ª ed. Pearson, 2013. ISBN: 9788564574212. <a href="https://plataforma.bvirtual.com.br/Leitor/Publicacao/3787/epub/0" target="_blank" rel="noopener noreferrer">Biblioteca Virtual Universitária da Pearson</a>
+            </div>
+            <div class="bib-item">
+                <strong>M. Nahvi e J. Edminister</strong>, <em>Circuitos Elétricos</em>. Grupo A, 2014. <a href="https://integrada.minhabiblioteca.com.br/books/9788582602041" target="_blank" rel="noopener noreferrer">Minha Biblioteca</a>
+            </div>
+            <div class="bib-item">
+                <strong>B. Razavi</strong>, <em>Fundamentos de Microeletrônica</em>, 2ª ed. Grupo GEN, 2017. ISBN: 9788521633600. <a href="https://integrada.minhabiblioteca.com.br/books/9788521633600" target="_blank" rel="noopener noreferrer">Minha Biblioteca</a>
             </div>
 
             <div class="section-nav">
